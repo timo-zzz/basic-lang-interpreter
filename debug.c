@@ -18,6 +18,7 @@ void printToken(Token token) {
         case TOKEN_NUMBER: printf("TOKEN_NUMBER\n"); break;
         case TOKEN_STRING: printf("TOKEN_STRING\n"); break;
 
+        case TOKEN_EQUALS: printf("TOKEN_EQUALS\n"); break;
         case TOKEN_PLUS: printf("TOKEN_PLUS\n"); break;
         case TOKEN_MINUS: printf("TOKEN_MINUS\n"); break;
         case TOKEN_STAR: printf("TOKEN_STAR\n"); break;

@@ -42,8 +42,8 @@ int main(int argc, char* argv[]) {
 
     initScanner(text);
 
-    for (int i = 0; i < 3; i++) {
-    // while (true) {
+    // for (int i = 0; i < 3; i++) {
+    while (true) {
         Token token = scan();
         printf("we scnned ts token\n");
         if (token.type == TOKEN_END) {
@@ -51,8 +51,6 @@ int main(int argc, char* argv[]) {
         }
         printToken(token);
         printf("printed that jawn\n");
-        token = scan();
-        printToken(token);
     }
     return 0;
 } 

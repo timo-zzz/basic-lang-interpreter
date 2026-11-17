@@ -215,6 +215,7 @@ Token scan() {
         case '"': return string();
 
         // Operators and brackets
+        case '=': return makeToken(TOKEN_EQUALS);
         case '+': return makeToken(TOKEN_PLUS);
         case '-': return makeToken(TOKEN_MINUS);
         case '*': return makeToken(TOKEN_STAR);
@@ -235,6 +236,3 @@ Token scan() {
         }
     }
 }
-
-
-
