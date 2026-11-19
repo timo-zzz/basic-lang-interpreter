@@ -18,7 +18,7 @@ void initScanner(const char* source) { // const so we can only read and don't do
 // Moves onto the next character and returns the current one
 static char advance() {
     scanner.current++;
-    printf("we advanced\n");
+    // printf("we advanced\n");
     return scanner.current[-1];
 }
 
@@ -112,8 +112,8 @@ static void skipWhitespace() {
 }
 
 static bool isAlpha(char car) {
-    return (car >= 'a' && car <= 'b') ||
-           (car >= 'A' && car <= 'B') ||
+    return (car >= 'a' && car <= 'z') ||
+           (car >= 'A' && car <= 'Z') ||
            car == '_';
 }
 
@@ -135,9 +135,75 @@ static Token number() {
 }
 
 static void identifier() {
-    while (isAlpha(peek()) || isDigit(peek())) {
+    char car = peek();
+    while (isAlpha(car) || isDigit(car)) { // I think that's everything BASIC identifiers can have? Maybe @?
         advance();
     }
+}
+
+static Token matchKeyword() {
+    switch (peek()) {
+        case 'D': {
+            if (findKeyword("DEF", 3)) { return makeToken(TOKEN_DEF); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'E': {
+            if (findKeyword("END", 3)) { return makeToken(TOKEN_END); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'F': {
+            if (findKeyword("FOR", 3)) { return makeToken(TOKEN_FOR); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'G': {
+            if (findKeyword("GOTO", 4)) { return makeToken(TOKEN_GOTO); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'I': {
+            if (findKeyword("IF", 2)) { return makeToken(TOKEN_IF); }
+            
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'L': {
+            if (findKeyword("LET", 3)) { return makeToken(TOKEN_LET); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'N': {
+            if (findKeyword("NEXT", 4)) { return makeToken(TOKEN_NEXT); }
+        
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'P': {
+            if (findKeyword("PRINT", 5)) { return makeToken(TOKEN_PRINT); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+        case 'R': {
+            if (findKeyword("RETURN", 6)) { return makeToken(TOKEN_RETURN); }
+
+            if (findKeyword("REM", 3)) { return makeToken(TOKEN_REM); }
+
+            identifier();
+            return makeToken(TOKEN_IDENTIFIER);
+        }
+    }
+
+    printf("identifier check");
+    identifier();
+    return makeToken(TOKEN_IDENTIFIER);
 }
 
 Token scan() { 
@@ -149,8 +215,9 @@ Token scan() {
     scanner.start = scanner.current;
     printf("start = current\n");
 
+    // if (isAlpha(peek())) return matchKeyword(); // Identifiers can't start with numbers in BASIC
     if (isDigit(peek())) return number();
-    switch (*scanner.current) {
+    switch (peek()) {
         printf("switch started\n");
 
         // Keywords/identifiers first!

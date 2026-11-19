@@ -47,6 +47,7 @@ int main(int argc, char* argv[]) {
         Token token = scan();
         printf("we scnned ts token\n");
         if (token.type == TOKEN_END) {
+            printf("HIT token end");
             break;
         }
         printToken(token);
