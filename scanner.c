@@ -112,6 +112,7 @@ static void skipWhitespace() {
 }
 
 static bool isAlpha(char car) {
+    printf("Run isAlpha\n");
     return (car >= 'a' && car <= 'z') ||
            (car >= 'A' && car <= 'Z') ||
            car == '_';
@@ -135,10 +136,11 @@ static Token number() {
 }
 
 static void identifier() {
-    char car = peek();
-    while (isAlpha(car) || isDigit(car)) { // I think that's everything BASIC identifiers can have? Maybe @?
+    printf("start identifier\n");
+    while (isAlpha(peek()) || isDigit(peek())) { // I think that's everything BASIC identifiers can have? Maybe @?
         advance();
     }
+    printf("end identifier\n");
 }
 
 static Token matchKeyword() {
@@ -201,7 +203,7 @@ static Token matchKeyword() {
         }
     }
 
-    printf("identifier check");
+    printf("identifier check\n");
     identifier();
     return makeToken(TOKEN_IDENTIFIER);
 }
