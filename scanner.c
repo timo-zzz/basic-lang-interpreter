@@ -1,6 +1,7 @@
 #include "common.h"
 #include "scanner.h"
 
+// You know it's not AI because AI would never write a scanner this garbage /j
 typedef struct {
     const char* start; // Points to start of current lexeme
     const char* current; 
@@ -42,6 +43,7 @@ static Token makeToken(TokenType type) {
         advance();
     }
 
+    // Advance to the end of line on comments
     if (type == TOKEN_REM) {
         while (peek() != '\n') advance();
     }
@@ -143,71 +145,6 @@ static void identifier() {
     printf("end identifier\n");
 }
 
-static Token matchKeyword() {
-    switch (peek()) {
-        case 'D': {
-            if (findKeyword("DEF", 3)) { return makeToken(TOKEN_DEF); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'E': {
-            if (findKeyword("END", 3)) { return makeToken(TOKEN_END); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'F': {
-            if (findKeyword("FOR", 3)) { return makeToken(TOKEN_FOR); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'G': {
-            if (findKeyword("GOTO", 4)) { return makeToken(TOKEN_GOTO); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'I': {
-            if (findKeyword("IF", 2)) { return makeToken(TOKEN_IF); }
-            
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'L': {
-            if (findKeyword("LET", 3)) { return makeToken(TOKEN_LET); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'N': {
-            if (findKeyword("NEXT", 4)) { return makeToken(TOKEN_NEXT); }
-        
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'P': {
-            if (findKeyword("PRINT", 5)) { return makeToken(TOKEN_PRINT); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-        case 'R': {
-            if (findKeyword("RETURN", 6)) { return makeToken(TOKEN_RETURN); }
-
-            if (findKeyword("REM", 3)) { return makeToken(TOKEN_REM); }
-
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
-        }
-    }
-
-    printf("identifier check\n");
-    identifier();
-    return makeToken(TOKEN_IDENTIFIER);
-}
-
 Token scan() { 
     printf("scan started\n");
     skipWhitespace();
@@ -271,8 +208,12 @@ Token scan() {
             identifier();
             return makeToken(TOKEN_IDENTIFIER);
         }
+        case 'T': {
+            if (findKeyword("THEN", 4)) { return makeToken(TOKEN_THEN); }
 
-        // ADD TOKEN THEN
+            identifier();
+            return makeToken(TOKEN_THEN);
+        }
         case 'R': {
             if (findKeyword("RETURN", 6)) { return makeToken(TOKEN_RETURN); }
 
@@ -286,6 +227,17 @@ Token scan() {
         case '"': return string();
 
         // Operators and brackets
+        case '<': {
+            // Using findKeyword for non-keywords... genius.
+            if (findKeyword("<=", 2)) { return makeToken(TOKEN_LESS_EQUALS); }
+            
+            return makeToken(TOKEN_LESS);
+        }
+        case '>': {
+            if (findKeyword(">=", 2)) { return makeToken(TOKEN_GREATER_EQUALS); }
+
+            return makeToken(TOKEN_GREATER);
+        }
         case '=': return makeToken(TOKEN_EQUALS);
         case '+': return makeToken(TOKEN_PLUS);
         case '-': return makeToken(TOKEN_MINUS);
@@ -295,6 +247,7 @@ Token scan() {
         case '{': return makeToken(TOKEN_LEFT_PAREN); 
         case '}': return makeToken(TOKEN_RIGHT_PAREN);
         case ';': return makeToken(TOKEN_SEMICOLON);
+
 
         // Fun stuff
         case '\n': return makeToken(TOKEN_NEWLINE);
