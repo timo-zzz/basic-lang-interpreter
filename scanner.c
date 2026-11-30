@@ -271,6 +271,8 @@ Token scan() {
             identifier();
             return makeToken(TOKEN_IDENTIFIER);
         }
+
+        // ADD TOKEN THEN
         case 'R': {
             if (findKeyword("RETURN", 6)) { return makeToken(TOKEN_RETURN); }
 
@@ -292,6 +294,7 @@ Token scan() {
         case '^': return makeToken(TOKEN_CARET);
         case '{': return makeToken(TOKEN_LEFT_PAREN); 
         case '}': return makeToken(TOKEN_RIGHT_PAREN);
+        case ';': return makeToken(TOKEN_SEMICOLON);
 
         // Fun stuff
         case '\n': return makeToken(TOKEN_NEWLINE);

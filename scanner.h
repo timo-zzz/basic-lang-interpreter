@@ -8,8 +8,9 @@ typedef enum {
     // Literals
     TOKEN_NUMBER, TOKEN_STRING,
 
-    // Math operators and bracket
-    TOKEN_PLUS, TOKEN_MINUS, TOKEN_STAR, TOKEN_SLASH, TOKEN_CARET, TOKEN_LEFT_PAREN, TOKEN_RIGHT_PAREN, TOKEN_EQUALS,
+    // Math operators, bracket, and semicolon
+    TOKEN_PLUS, TOKEN_MINUS, TOKEN_STAR, TOKEN_SLASH, TOKEN_CARET, TOKEN_LEFT_PAREN, TOKEN_RIGHT_PAREN, TOKEN_EQUALS, TOKEN_SEMICOLON,
+
 
     // Misc. BASIC relies on newlines to end statements
     TOKEN_NEWLINE, TOKEN_ERROR, TOKEN_IDENTIFIER, TOKEN_EOF

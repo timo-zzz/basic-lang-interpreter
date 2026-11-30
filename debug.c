@@ -26,6 +26,7 @@ void printToken(Token token) {
         case TOKEN_CARET: printf("TOKEN_CARET\n"); break;
         case TOKEN_LEFT_PAREN: printf("TOKEN_LEFT_PAREN\n"); break;
         case TOKEN_RIGHT_PAREN: printf("TOKEN_RIGHT_PAREN\n"); break;
+        case TOKEN_SEMICOLON: printf("TOKEN_SEMICOLON\n"); break;
 
         case TOKEN_NEWLINE: printf("TOKEN_NEWLINE\n"); break;
         case TOKEN_ERROR: printf("TOKEN_ERROR\n"); break;
