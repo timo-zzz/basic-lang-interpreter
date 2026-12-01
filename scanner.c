@@ -13,7 +13,6 @@ Scanner scanner;
 void initScanner(const char* source) { // const so we can only read and don't do weird stuff
     scanner.start = source;
     scanner.current = source;
-    scanner.line = 1;
 }
 
 // Moves onto the next character and returns the current one
@@ -35,7 +34,6 @@ static Token makeToken(TokenType type) {
     token.length = scanner.current - token.start;
     printf("token namde\n");
 
-    // Next char! Since we're at the end of this token
     advance();
 
     // Advance past closing quote in string tokens
@@ -59,6 +57,8 @@ static bool isWhitespace(char car) {
 
 // Scans a string literal and returns its token. Should be called in the " case.
 static Token string() {
+
+    // NOTE some chars at the end of strings disappear 
     // Consume the opening quote
     advance();
 
@@ -134,15 +134,23 @@ static Token number() {
         while (isDigit(peek())) advance();
     }
 
+    // Go back to the last character of the number, so we don't accidentally capture the character after the last character.
+    scanner.current--;
+
     return makeToken(TOKEN_NUMBER);
 }
 
-static void identifier() {
+static Token identifier() {
     printf("start identifier\n");
     while (isAlpha(peek()) || isDigit(peek())) { // I think that's everything BASIC identifiers can have? Maybe @?
         advance();
     }
+
+    // Go back to the last character of the identifier, so we don't accidentally capture the character after the last character.
+    scanner.current--;
+
     printf("end identifier\n");
+    return makeToken(TOKEN_IDENTIFIER);
 }
 
 Token scan() { 
@@ -157,56 +165,46 @@ Token scan() {
     // if (isAlpha(peek())) return matchKeyword(); // Identifiers can't start with numbers in BASIC
     if (isDigit(peek())) return number();
     switch (peek()) {
-        printf("switch started\n");
-
         // Keywords/identifiers first!
         case 'D': {
             if (findKeyword("DEF", 3)) { return makeToken(TOKEN_DEF); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'E': {
             if (findKeyword("END", 3)) { return makeToken(TOKEN_END); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'F': {
             if (findKeyword("FOR", 3)) { return makeToken(TOKEN_FOR); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'G': {
             if (findKeyword("GOTO", 4)) { return makeToken(TOKEN_GOTO); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'I': {
             if (findKeyword("IF", 2)) { return makeToken(TOKEN_IF); }
             
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'L': {
             if (findKeyword("LET", 3)) { return makeToken(TOKEN_LET); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'N': {
             if (findKeyword("NEXT", 4)) { return makeToken(TOKEN_NEXT); }
         
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'P': {
             if (findKeyword("PRINT", 5)) { return makeToken(TOKEN_PRINT); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
         case 'T': {
             if (findKeyword("THEN", 4)) { return makeToken(TOKEN_THEN); }
@@ -219,8 +217,7 @@ Token scan() {
 
             if (findKeyword("REM", 3)) { return makeToken(TOKEN_REM); }
 
-            identifier();
-            return makeToken(TOKEN_IDENTIFIER);
+            return identifier();
         }
 
         // Literals
@@ -244,10 +241,9 @@ Token scan() {
         case '*': return makeToken(TOKEN_STAR);
         case '/': return makeToken(TOKEN_SLASH);
         case '^': return makeToken(TOKEN_CARET);
-        case '{': return makeToken(TOKEN_LEFT_PAREN); 
-        case '}': return makeToken(TOKEN_RIGHT_PAREN);
+        case '(': return makeToken(TOKEN_LEFT_PAREN); 
+        case ')': return makeToken(TOKEN_RIGHT_PAREN);
         case ';': return makeToken(TOKEN_SEMICOLON);
-
 
         // Fun stuff
         case '\n': return makeToken(TOKEN_NEWLINE);
@@ -256,7 +252,7 @@ Token scan() {
         // Other identifiers
         default: {
             if (isAlpha(peek())) {
-                identifier();
+                return identifier();
             }
         }
     }
