@@ -5,4 +5,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+// Debug macros
+#define DEBUG_TOKEN_DUMP
+
+
 #endif

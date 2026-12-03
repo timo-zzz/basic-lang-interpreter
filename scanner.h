@@ -20,7 +20,7 @@ typedef enum {
 typedef struct {
     TokenType type;
 
-    // Lexeme data
+    // Lexeme data. We only need to store lexemes for numbers, identifiers, and strings.
     char* start; // Pointer to start of lexeme in the source code
     int length; // Length of lexeme for indexing
 } Token;

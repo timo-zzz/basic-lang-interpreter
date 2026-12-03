@@ -36,22 +36,19 @@ static char* readFile(const char* filePath) {
 
 // arg c is arg count
 int main(int argc, char* argv[]) {
-    printf("ok main started\n");
     char* text = readFile(argv[1]); // First argument (idx 0) in argv is name of exe being run
-    printf("yay we read the file\n");
 
     initScanner(text);
 
-    // for (int i = 0; i < 70; i++) {
-    while (true) {
-        Token token = scan();
-        printf("we scnned ts token\n");
-        if (token.type == TOKEN_END) {
-            printf("HIT token end");
-            break;
+    #ifdef DEBUG_TOKEN_DUMP
+        while (true) {
+            Token token = scan();
+            if (token.type == TOKEN_END) {
+                printf("Hit TOKEN_END, loop ended");
+                break;
+            }
+            printToken(token);
         }
-        printToken(token);
-        printf("printed that jawn\n");
-    }
+    #endif
     return 0;
 } 

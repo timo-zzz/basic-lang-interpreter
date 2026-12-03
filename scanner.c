@@ -18,7 +18,6 @@ void initScanner(const char* source) { // const so we can only read and don't do
 // Moves onto the next character and returns the current one
 static char advance() {
     scanner.current++;
-    // printf("we advanced\n");
     return scanner.current[-1];
 }
 
@@ -30,15 +29,19 @@ static char peek() {
 static Token makeToken(TokenType type) {
     Token token;
     token.type = type;
-    token.start = scanner.current;
-    token.length = scanner.current - token.start;
-    printf("token namde\n");
+    token.start = scanner.start; 
+    token.length = scanner.current - scanner.start;
 
     advance();
 
-    // Advance past closing quote in string tokens
-    if (type == TOKEN_STRING) {
-        advance();
+    #ifdef DEBUG_TOKEN_DUMP
+        // Print lexeme
+        printf("[%.*s]\n", token.length, token.start);
+    #endif
+
+    // Prevents tokens getting skipped
+    if (type == TOKEN_NUMBER || type == TOKEN_IDENTIFIER) {
+        scanner.current--;
     }
 
     // Advance to the end of line on comments
@@ -114,7 +117,6 @@ static void skipWhitespace() {
 }
 
 static bool isAlpha(char car) {
-    printf("Run isAlpha\n");
     return (car >= 'a' && car <= 'z') ||
            (car >= 'A' && car <= 'Z') ||
            car == '_';
@@ -134,33 +136,22 @@ static Token number() {
         while (isDigit(peek())) advance();
     }
 
-    // Go back to the last character of the number, so we don't accidentally capture the character after the last character.
-    scanner.current--;
-
     return makeToken(TOKEN_NUMBER);
 }
 
 static Token identifier() {
-    printf("start identifier\n");
     while (isAlpha(peek()) || isDigit(peek())) { // I think that's everything BASIC identifiers can have? Maybe @?
         advance();
     }
 
-    // Go back to the last character of the identifier, so we don't accidentally capture the character after the last character.
-    scanner.current--;
-
-    printf("end identifier\n");
     return makeToken(TOKEN_IDENTIFIER);
 }
 
 Token scan() { 
-    printf("scan started\n");
     skipWhitespace();
-    printf("whitespace skipped\n");
 
     // Set the start of the scanner to the start of the next lexeme. Should be done after we skipWhitespace so we don't include whitespace in our lexeme.
     scanner.start = scanner.current;
-    printf("start = current\n");
 
     // if (isAlpha(peek())) return matchKeyword(); // Identifiers can't start with numbers in BASIC
     if (isDigit(peek())) return number();
